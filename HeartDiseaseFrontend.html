@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Disease Prediction</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px}
+.container{max-width:800px;margin:auto;background:white;padding:20px;border-radius:10px}
+h1{text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,button{padding:8px;width:100%}
+.result{margin-top:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Heart Disease Prediction </h1>
+<p><p>Welcome to the Heart Disease Prediction System. Enter the patient's health details to generate a prediction result.</p>.</p>
+
+<div class="grid">
+<input type="number" id="age" placeholder="Age">
+<input type="number" id="chol" placeholder="Cholesterol">
+<input type="number" id="bp" placeholder="Resting BP">
+<input type="number" id="hr" placeholder="Max Heart Rate">
+</div>
+
+<button onclick="predict()">Predict</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function predict(){
+ let age=parseFloat(document.getElementById('age').value)||0;
+ let chol=parseFloat(document.getElementById('chol').value)||0;
+ let bp=parseFloat(document.getElementById('bp').value)||0;
+ let hr=parseFloat(document.getElementById('hr').value)||0;
+
+ let score=0;
+ if(age>50) score++;
+ if(chol>240) score++;
+ if(bp>140) score++;
+ if(hr<120) score++;
+
+ let res=(score>=2) ?
+ "Higher Risk (Demo Prediction)" :
+ "Lower Risk (Demo Prediction)";
+
+ document.getElementById('result').innerText=res;
+}
+</script>
+</body>
+</html>

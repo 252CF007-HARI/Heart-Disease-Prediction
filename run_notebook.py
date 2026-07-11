@@ -1,0 +1,1 @@
+#!/usr/bin/env python3\nimport runpy\nrunpy.run_path("heart_disease_notebook.py", run_name="__main__")\n
